@@ -130,3 +130,9 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap} footer a{color:#DCE6FF}
 .faq[open] summary{border-bottom:1px solid var(--line);background:#fff}
 .faq div{padding:12px 18px 16px;color:var(--text)}
 .support .btns{justify-content:flex-end}
+
+.game h3 .sub{display:block;font-size:13px;letter-spacing:.38em;color:var(--red);font-weight:900;margin-top:4px}
+.doc table.apps{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:.95em}
+.doc table.apps th,.doc table.apps td{border:1px solid var(--line);padding:9px 12px;text-align:left}
+.doc table.apps th{background:#F2F6FD;color:var(--ink)}
+@media (max-width:560px){.doc table.apps{font-size:.82em}.doc table.apps th,.doc table.apps td{padding:7px 6px}}
