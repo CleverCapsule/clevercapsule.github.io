@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Indie Games – CleverCapsule Studios</title>
-<meta name="description" content="CleverCapsule Studios – Indie-Entwickler von Mobile Games für iPhone, darunter Gravity Flip: Neon Runner.">
+<meta name="description" content="CleverCapsule Studios – Indie-Entwickler von Mobile Games für iPhone, darunter Gravity Flip: Neon Runner und Stack Master.">
 <link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -29,10 +29,49 @@
     <h3>GRAVITY FLIP <span class="sub">NEON RUNNER</span></h3>
     <div class="tags"><span>iPhone</span><span>Arcade</span><span>One Tap</span><span>30 Level</span></div>
     <p>Ein Finger, volle Kontrolle: Tippe, um die Schwerkraft umzukehren, und rase durch 6 Welten voller Hindernisse.</p>
+    <div class="btns"><span class="btn soon">Bald im App Store</span><a class="btn" href="support.html">Support</a><button type="button" class="btn" data-gal="gf">▦ Bilder</button></div>
+  </div>
+</section>
+<div class="gal" id="gal-gf" data-title="Gravity Flip: Neon Runner" hidden>
+  <img src="gf-shot1.jpg" alt="Gravity Flip – Hauptmenü"><img src="gf-shot2.jpg" alt="Gravity Flip – Spielszene">
+  <img src="gf-shot3.jpg" alt="Gravity Flip – Levelauswahl"><img src="gf-shot4.jpg" alt="Gravity Flip – Shop">
+  <img src="gf-shot5.jpg" alt="Gravity Flip – Level geschafft">
+</div>
+<div class="lb" id="lb" hidden>
+  <button type="button" class="lb-x" aria-label="Schließen">✕</button>
+  <button type="button" class="lb-p" aria-label="Vorheriges Bild">‹</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button type="button" class="lb-n" aria-label="Nächstes Bild">›</button>
+</div>
+<script>
+(function(){
+  var lb=document.getElementById('lb');document.body.appendChild(lb);var im=document.getElementById('lb-img'),cap=document.getElementById('lb-cap'),list=[],i=0,t='';
+  function show(){im.src=list[i].src;im.alt=list[i].alt;cap.textContent=t+' · '+(i+1)+' / '+list.length;}
+  function close(){lb.hidden=true;document.body.style.overflow='';}
+  document.querySelectorAll('[data-gal]').forEach(function(b){b.addEventListener('click',function(){
+    var g=document.getElementById('gal-'+b.dataset.gal);list=[].slice.call(g.querySelectorAll('img'));t=g.dataset.title;i=0;show();
+    lb.hidden=false;document.body.style.overflow='hidden';});});
+  lb.querySelector('.lb-x').onclick=close;
+  lb.querySelector('.lb-p').onclick=function(){i=(i+list.length-1)%list.length;show();};
+  lb.querySelector('.lb-n').onclick=function(){i=(i+1)%list.length;show();};
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();
+    if(e.key==='ArrowRight')lb.querySelector('.lb-n').click();if(e.key==='ArrowLeft')lb.querySelector('.lb-p').click();});
+  var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)(d<0?lb.querySelector('.lb-n'):lb.querySelector('.lb-p')).click();x0=null;});
+})();
+</script>
+
+<section class="game" style="margin-top:22px">
+  <img class="icon" src="stackmaster-icon.png" alt="Stack Master – App-Icon">
+  <div>
+    <h3>STACK MASTER <span class="sub">BUILD HIGH. STAY PERFECT.</span></h3>
+    <div class="tags"><span>iPhone</span><span>Stacking</span><span>One Tap</span><span>Bald verfügbar</span></div>
+    <p>Tippe im richtigen Moment und staple die Blöcke perfekt aufeinander – je genauer, desto höher wächst dein Turm.
+    Mit Challenges, Duellen gegen den Computer, Highscores und verschiedenen Welten.</p>
     <div class="btns"><span class="btn soon">Bald im App Store</span><a class="btn" href="support.html">Support</a></div>
   </div>
 </section>
-<img class="shot" src="gravityflip-screen.jpg" alt="Gravity Flip: Neon Runner – Spielszene" loading="lazy">
 
 <section class="support" id="support">
   <div>
